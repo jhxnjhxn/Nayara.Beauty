@@ -2,9 +2,9 @@ import { useState, useEffect } from "react";
 import { supabase } from "./supabase";
 
 const PROFESSIONALS = [
-  { id: 1, name: "Nayara", role: "Cabeleireira", color: "#C084A0", emoji: "💇" },
-  { id: 2, name: "Nail Designer", role: "Nail Designer", color: "#A78BCA", emoji: "💅" },
-  { id: 3, name: "Lash Designer", role: "Lash Designer", color: "#7BAFD4", emoji: "👁️" },
+  { id: 1, name: "Angela", role: "Cabeleireira", color: "#C084A0", emoji: "💇" },
+  { id: 2, name: "Nayara", role: "Nail Designer", color: "#A78BCA", emoji: "💅" },
+  { id: 3, name: "fulana de tal", role: "Lash Designer", color: "#7BAFD4", emoji: "👁️" },
 ];
 
 const SERVICES = {
