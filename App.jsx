@@ -2,9 +2,9 @@ import { useState, useEffect } from "react";
 import { supabase } from "./supabase";
 
 const PROFESSIONALS = [
-  { id: 1, name: "Angela", role: "Cabeleireira", color: "#C084A0", emoji: "💇" },
-  { id: 2, name: "Nayara", role: "Nail Designer", color: "#A78BCA", emoji: "💅" },
-  { id: 3, name: "fulana de tal", role: "Lash Designer", color: "#7BAFD4", emoji: "👁️" },
+  { id: 1, name: "Nayara", role: "Cabeleireira", color: "#C084A0", emoji: "💇" },
+  { id: 2, name: "Nail Designer", role: "Nail Designer", color: "#A78BCA", emoji: "💅" },
+  { id: 3, name: "Lash Designer", role: "Lash Designer", color: "#7BAFD4", emoji: "👁️" },
 ];
 const SERVICES = {
   1: ["Corte", "Tintura", "Luzes", "Hidratação", "Escova"],
@@ -165,50 +165,140 @@ export default function App() {
   const filteredAppts = filterProf === 0 ? appointments : appointments.filter(a => a.profissional_id === filterProf);
 
   const isMobile = window.innerWidth < 768;
+
+  // ── Y2K Design System ──────────────────────────────────────
+  const Y2K = {
+    bg: "linear-gradient(135deg, #ffe0f7 0%, #e0d4ff 40%, #d4f0ff 100%)",
+    sidebar: "linear-gradient(180deg, #2a003e 0%, #1a0030 60%, #0d001f 100%)",
+    sidebarBorder: "1px solid #ff66cc55",
+    accent1: "#ff33cc",
+    accent2: "#cc33ff",
+    accent3: "#33ccff",
+    neonPink: "#ff33cc",
+    neonPurple: "#cc33ff",
+    neonBlue: "#33ccff",
+    neonGreen: "#33ffcc",
+    chrome: "linear-gradient(180deg, #fff 0%, #e0e0ff 40%, #b0b8ff 100%)",
+    cardBg: "rgba(255,255,255,0.55)",
+    cardBorder: "1.5px solid rgba(255,100,220,0.35)",
+    cardShadow: "0 4px 24px #cc33ff22, 0 1px 0 #fff inset",
+    glowPink: "0 0 12px #ff33cc88, 0 2px 24px #ff33cc33",
+    glowBlue: "0 0 12px #33ccff88, 0 2px 24px #33ccff33",
+    glowPurple: "0 0 12px #cc33ff88, 0 2px 24px #cc33ff33",
+    font: "'Trebuchet MS', 'Comic Sans MS', sans-serif",
+    fontTitle: "'Impact', 'Arial Black', sans-serif",
+  };
+
   const s = {
-    wrap: { minHeight: "100vh", background: "#FBF7F9", fontFamily: "'Segoe UI', sans-serif", display: "flex", position: "relative" },
-    overlay: { position: "fixed", inset: 0, background: "#0005", zIndex: 40, display: sidebarOpen ? "block" : "none" },
-    sidebar: { width: 220, background: "#2D1F2E", display: "flex", flexDirection: "column", minHeight: "100vh", position: isMobile ? "fixed" : "relative", zIndex: 50, left: isMobile ? (sidebarOpen ? 0 : -220) : 0, transition: "left .25s", top: 0, bottom: 0 },
-    logo: { padding: "28px 20px 20px", borderBottom: "1px solid #4a3050" },
-    logoTop: { fontSize: 11, color: "#C084A0", letterSpacing: 3, textTransform: "uppercase", marginBottom: 4 },
-    logoName: { fontSize: 17, color: "#fff", fontWeight: 700, lineHeight: 1.2 },
-    navItem: (active) => ({ display: "flex", alignItems: "center", gap: 10, padding: "12px 20px", cursor: "pointer", background: active ? "#C084A0" : "transparent", color: active ? "#fff" : "#b09ab8", fontSize: 14, fontWeight: active ? 600 : 400, transition: "all .15s", borderLeft: active ? "3px solid #F2C4DC" : "3px solid transparent" }),
-    mobileHeader: { display: isMobile ? "flex" : "none", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", background: "#2D1F2E", position: "sticky", top: 0, zIndex: 30 },
-    main: { flex: 1, padding: isMobile ? "20px 16px" : "32px 36px", overflowY: "auto" },
-    pageTitle: { fontSize: 22, fontWeight: 700, color: "#2D1F2E", marginBottom: 4 },
-    subtitle: { fontSize: 13, color: "#9b8aa0", marginBottom: 24 },
-    grid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 14, marginBottom: 24 },
-    card: (a) => ({ background: "#fff", borderRadius: 14, padding: "18px 20px", borderTop: `4px solid ${a}`, boxShadow: "0 2px 12px #d1b8d820" }),
-    cardVal: { fontSize: 24, fontWeight: 800, color: "#2D1F2E", marginBottom: 2 },
-    cardLabel: { fontSize: 11, color: "#9b8aa0", textTransform: "uppercase", letterSpacing: 1 },
-    section: { background: "#fff", borderRadius: 14, padding: "20px 22px", marginBottom: 20, boxShadow: "0 2px 12px #d1b8d820" },
-    sectionTitle: { fontSize: 15, fontWeight: 700, color: "#2D1F2E", marginBottom: 14 },
-    row: { display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 0", borderBottom: "1px solid #f5eef7", flexWrap: "wrap", gap: 6 },
-    badge: (c) => ({ background: c + "22", color: c, fontSize: 11, fontWeight: 600, borderRadius: 20, padding: "2px 10px" }),
-    btn: (c) => ({ background: c, color: "#fff", border: "none", borderRadius: 8, padding: "8px 16px", fontSize: 13, fontWeight: 600, cursor: "pointer" }),
-    btnSm: (c) => ({ background: c, color: "#fff", border: "none", borderRadius: 6, padding: "4px 10px", fontSize: 12, cursor: "pointer", fontWeight: 600 }),
-    btnOutline: { background: "transparent", border: "1.5px solid #C084A0", color: "#C084A0", borderRadius: 8, padding: "8px 16px", fontSize: 13, fontWeight: 600, cursor: "pointer" },
-    iconBtn: (c) => ({ background: c + "18", color: c, border: "none", borderRadius: 6, padding: "5px 8px", cursor: "pointer", fontSize: 14 }),
-    input: { border: "1.5px solid #e8daf0", borderRadius: 8, padding: "9px 12px", fontSize: 14, width: "100%", outline: "none", color: "#2D1F2E", background: "#fdf9ff", boxSizing: "border-box" },
-    select: { border: "1.5px solid #e8daf0", borderRadius: 8, padding: "9px 12px", fontSize: 14, width: "100%", outline: "none", color: "#2D1F2E", background: "#fdf9ff", boxSizing: "border-box" },
-    modal: { position: "fixed", inset: 0, background: "#0007", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100, padding: 16 },
-    modalBox: { background: "#fff", borderRadius: 16, padding: 24, width: "100%", maxWidth: 400, boxShadow: "0 8px 40px #0002", maxHeight: "90vh", overflowY: "auto" },
-    modalTitle: { fontWeight: 700, fontSize: 17, marginBottom: 16, color: "#2D1F2E" },
+    wrap: { minHeight: "100vh", background: Y2K.bg, fontFamily: Y2K.font, display: "flex", position: "relative" },
+    overlay: { position: "fixed", inset: 0, background: "#2200440a", backdropFilter: "blur(2px)", zIndex: 40, display: sidebarOpen ? "block" : "none" },
+    sidebar: {
+      width: 220, background: Y2K.sidebar, display: "flex", flexDirection: "column", minHeight: "100vh",
+      position: isMobile ? "fixed" : "relative", zIndex: 50,
+      left: isMobile ? (sidebarOpen ? 0 : -220) : 0, transition: "left .25s", top: 0, bottom: 0,
+      borderRight: Y2K.sidebarBorder, boxShadow: "4px 0 32px #ff33cc22",
+    },
+    logo: { padding: "28px 20px 20px", borderBottom: "1px solid #ff33cc33", background: "linear-gradient(180deg,#3a005a,transparent)" },
+    logoTop: { fontSize: 10, color: Y2K.neonPink, letterSpacing: 4, textTransform: "uppercase", marginBottom: 4, textShadow: "0 0 8px #ff33cc" },
+    logoName: { fontSize: 16, color: "#fff", fontFamily: Y2K.fontTitle, letterSpacing: 1, lineHeight: 1.2, textShadow: `0 0 12px ${Y2K.neonPurple}` },
+    navItem: (active) => ({
+      display: "flex", alignItems: "center", gap: 10, padding: "11px 20px", cursor: "pointer",
+      background: active ? "linear-gradient(90deg,#ff33cc33,#cc33ff22)" : "transparent",
+      color: active ? Y2K.neonPink : "#d4aaee",
+      fontSize: 13, fontWeight: active ? 700 : 400, transition: "all .15s",
+      borderLeft: active ? `3px solid ${Y2K.neonPink}` : "3px solid transparent",
+      textShadow: active ? `0 0 8px ${Y2K.neonPink}` : "none",
+    }),
+    mobileHeader: { display: isMobile ? "flex" : "none", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", background: "linear-gradient(90deg,#2a003e,#1a0030)", position: "sticky", top: 0, zIndex: 30, boxShadow: `0 2px 16px ${Y2K.neonPink}44` },
+    main: { flex: 1, padding: isMobile ? "20px 14px" : "30px 36px", overflowY: "auto" },
+    pageTitle: { fontSize: 24, fontFamily: Y2K.fontTitle, color: "#2a003e", letterSpacing: 2, marginBottom: 2, textTransform: "uppercase", textShadow: `1px 1px 0 ${Y2K.neonPink}66` },
+    subtitle: { fontSize: 12, color: "#9966bb", marginBottom: 22, letterSpacing: 1 },
+    grid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 12, marginBottom: 22 },
+    card: (a) => ({
+      background: Y2K.cardBg, borderRadius: 16, padding: "16px 18px",
+      border: `2px solid ${a}88`,
+      boxShadow: `0 4px 20px ${a}33, 0 1px 0 #fff8 inset`,
+      backdropFilter: "blur(8px)",
+      position: "relative", overflow: "hidden",
+    }),
+    cardVal: { fontSize: 26, fontFamily: Y2K.fontTitle, color: "#2a003e", marginBottom: 2, letterSpacing: 1 },
+    cardLabel: { fontSize: 10, color: "#9966bb", textTransform: "uppercase", letterSpacing: 2, fontWeight: 700 },
+    section: {
+      background: Y2K.cardBg, borderRadius: 18, padding: "18px 20px", marginBottom: 18,
+      border: Y2K.cardBorder, boxShadow: Y2K.cardShadow, backdropFilter: "blur(10px)",
+    },
+    sectionTitle: { fontSize: 13, fontFamily: Y2K.fontTitle, color: "#2a003e", letterSpacing: 2, marginBottom: 14, textTransform: "uppercase", textShadow: `0 0 8px ${Y2K.neonPurple}44` },
+    row: { display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 0", borderBottom: "1px solid #ff33cc1a", flexWrap: "wrap", gap: 6 },
+    badge: (c) => ({ background: c + "22", color: c, fontSize: 10, fontWeight: 700, borderRadius: 20, padding: "2px 10px", border: `1px solid ${c}55`, letterSpacing: 1, textTransform: "uppercase" }),
+    btn: (c) => ({
+      background: `linear-gradient(135deg, ${c}, ${c}cc)`,
+      color: "#fff", border: `1.5px solid ${c}`, borderRadius: 20,
+      padding: "8px 18px", fontSize: 12, fontWeight: 700, cursor: "pointer",
+      boxShadow: `0 0 10px ${c}66`, letterSpacing: 1, textTransform: "uppercase",
+      textShadow: "0 1px 2px #0004",
+    }),
+    btnSm: (c) => ({
+      background: `linear-gradient(135deg, ${c}, ${c}bb)`,
+      color: "#fff", border: `1px solid ${c}`, borderRadius: 20,
+      padding: "3px 10px", fontSize: 11, cursor: "pointer", fontWeight: 700,
+      boxShadow: `0 0 6px ${c}55`,
+    }),
+    btnOutline: {
+      background: "transparent", border: `1.5px solid ${Y2K.neonPink}`,
+      color: Y2K.neonPink, borderRadius: 20, padding: "8px 18px",
+      fontSize: 12, fontWeight: 700, cursor: "pointer",
+      boxShadow: Y2K.glowPink, letterSpacing: 1,
+    },
+    iconBtn: (c) => ({ background: c + "22", color: c, border: `1px solid ${c}55`, borderRadius: 8, padding: "5px 8px", cursor: "pointer", fontSize: 13 }),
+    input: {
+      border: `1.5px solid ${Y2K.neonPurple}55`, borderRadius: 12, padding: "9px 14px",
+      fontSize: 13, width: "100%", outline: "none", color: "#2a003e",
+      background: "rgba(255,255,255,0.7)", boxSizing: "border-box",
+      boxShadow: "0 0 0 0 transparent", fontFamily: Y2K.font,
+    },
+    select: {
+      border: `1.5px solid ${Y2K.neonPurple}55`, borderRadius: 12, padding: "9px 14px",
+      fontSize: 13, width: "100%", outline: "none", color: "#2a003e",
+      background: "rgba(255,255,255,0.7)", boxSizing: "border-box", fontFamily: Y2K.font,
+    },
+    modal: { position: "fixed", inset: 0, background: "#2200448a", backdropFilter: "blur(6px)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100, padding: 16 },
+    modalBox: {
+      background: "linear-gradient(135deg,#fff0fb,#f0e8ff,#e8f8ff)",
+      borderRadius: 20, padding: 26, width: "100%", maxWidth: 400,
+      boxShadow: `0 8px 40px ${Y2K.neonPurple}44, 0 2px 0 #fff inset`,
+      border: `2px solid ${Y2K.neonPink}55`, maxHeight: "90vh", overflowY: "auto",
+    },
+    modalTitle: { fontFamily: Y2K.fontTitle, fontSize: 18, marginBottom: 16, color: "#2a003e", letterSpacing: 2, textTransform: "uppercase" },
     formCol: { display: "flex", flexDirection: "column", gap: 10 },
     formRow: { display: "flex", gap: 10 },
-    profChip: (active, color) => ({ padding: "6px 14px", borderRadius: 20, fontSize: 13, fontWeight: 600, cursor: "pointer", background: active ? color : "#f5eef7", color: active ? "#fff" : "#9b8aa0", border: "none", marginRight: 8, marginBottom: 8 }),
-    alertBadge: { background: "#FEE2E2", color: "#DC2626", fontSize: 11, fontWeight: 700, borderRadius: 20, padding: "2px 10px" },
-    okBadge: { background: "#D1FAE5", color: "#059669", fontSize: 11, fontWeight: 700, borderRadius: 20, padding: "2px 10px" },
-    tag: (c) => ({ display: "inline-block", background: c + "18", color: c, fontSize: 11, borderRadius: 10, padding: "2px 9px", marginRight: 4 }),
-    toastBox: (type) => ({ position: "fixed", bottom: 24, left: "50%", transform: "translateX(-50%)", background: type === "warn" ? "#FEF3C7" : "#D1FAE5", color: type === "warn" ? "#92400E" : "#065F46", borderRadius: 10, padding: "10px 22px", fontWeight: 600, fontSize: 14, zIndex: 999, boxShadow: "0 4px 20px #0002", whiteSpace: "nowrap" }),
+    profChip: (active, color) => ({
+      padding: "5px 14px", borderRadius: 20, fontSize: 12, fontWeight: 700, cursor: "pointer",
+      background: active ? `linear-gradient(135deg,${color},${color}bb)` : "rgba(255,255,255,0.5)",
+      color: active ? "#fff" : "#9966bb",
+      border: active ? `1.5px solid ${color}` : "1.5px solid #cc33ff33",
+      marginRight: 8, marginBottom: 8,
+      boxShadow: active ? `0 0 10px ${color}66` : "none",
+    }),
+    alertBadge: { background: "#ff003322", color: "#cc0033", fontSize: 10, fontWeight: 700, borderRadius: 20, padding: "2px 10px", border: "1px solid #ff003355", letterSpacing: 1 },
+    okBadge: { background: "#00ffcc22", color: "#006644", fontSize: 10, fontWeight: 700, borderRadius: 20, padding: "2px 10px", border: "1px solid #00ffcc55", letterSpacing: 1 },
+    tag: (c) => ({ display: "inline-block", background: c + "22", color: c, fontSize: 10, borderRadius: 10, padding: "2px 9px", marginRight: 4, border: `1px solid ${c}44` }),
+    toastBox: (type) => ({
+      position: "fixed", bottom: 24, left: "50%", transform: "translateX(-50%)",
+      background: type === "warn" ? "linear-gradient(135deg,#ffe066,#ffaa00)" : "linear-gradient(135deg,#66ffcc,#00ccaa)",
+      color: type === "warn" ? "#5a3000" : "#003322",
+      borderRadius: 20, padding: "10px 24px", fontWeight: 700, fontSize: 13,
+      zIndex: 999, boxShadow: type === "warn" ? "0 0 20px #ffaa0066" : "0 0 20px #00ffcc66",
+      whiteSpace: "nowrap", letterSpacing: 1, border: "1.5px solid #fff8",
+    }),
   };
 
   const navClick = (id) => { setPage(id); setSidebarOpen(false); };
 
   if (loading) return (
-    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#FBF7F9", flexDirection: "column", gap: 12 }}>
-      <div style={{ fontSize: 40 }}>🌸</div>
-      <div style={{ color: "#C084A0", fontWeight: 600, fontFamily: "Segoe UI, sans-serif" }}>Carregando Nayara Beauty...</div>
+    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "linear-gradient(135deg,#ffe0f7,#e0d4ff,#d4f0ff)", flexDirection: "column", gap: 14 }}>
+      <div style={{ fontSize: 48, filter: "drop-shadow(0 0 12px #ff33cc)" }}>🌸</div>
+      <div style={{ color: "#cc33ff", fontWeight: 700, fontFamily: "'Impact', sans-serif", fontSize: 18, letterSpacing: 4, textTransform: "uppercase", textShadow: "0 0 16px #cc33ff88" }}>Nayara Beauty</div>
+      <div style={{ color: "#ff33cc", fontSize: 12, letterSpacing: 2 }}>✦ carregando... ✦</div>
     </div>
   );
 
@@ -230,17 +320,17 @@ export default function App() {
             </div>
           ))}
         </div>
-        <div style={{ padding: "14px 20px", borderTop: "1px solid #4a3050" }}>
-          <div style={{ fontSize: 11, color: "#7a6080" }}>Sistema de gestão</div>
-          <div style={{ fontSize: 12, color: "#C084A0", fontWeight: 600 }}>Nayara Beauty 🌸</div>
+        <div style={{ padding: "14px 20px", borderTop: "1px solid #ff33cc33", background: "linear-gradient(0deg,#3a005a,transparent)" }}>
+          <div style={{ fontSize: 9, color: "#ff33cc99", letterSpacing: 3, textTransform: "uppercase" }}>✦ sistema de gestão ✦</div>
+          <div style={{ fontSize: 13, color: Y2K.neonPink, fontWeight: 700, fontFamily: Y2K.fontTitle, letterSpacing: 1, textShadow: "0 0 8px #ff33cc" }}>Nayara Beauty 🌸</div>
         </div>
       </div>
 
       <div style={{ flex: 1, display: "flex", flexDirection: "column", minWidth: 0 }}>
         {/* Header mobile */}
         <div style={s.mobileHeader}>
-          <button style={{ background: "none", border: "none", color: "#fff", fontSize: 22, cursor: "pointer" }} onClick={() => setSidebarOpen(true)}>☰</button>
-          <span style={{ color: "#fff", fontWeight: 700, fontSize: 15 }}>🌸 Nayara Beauty</span>
+          <button style={{ background: "none", border: "none", color: Y2K.neonPink, fontSize: 22, cursor: "pointer", textShadow: "0 0 8px #ff33cc" }} onClick={() => setSidebarOpen(true)}>☰</button>
+          <span style={{ color: "#fff", fontWeight: 700, fontSize: 14, fontFamily: Y2K.fontTitle, letterSpacing: 2, textShadow: `0 0 10px ${Y2K.neonPurple}` }}>🌸 NAYARA BEAUTY</span>
           <div style={{ width: 30 }} />
         </div>
 
